@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PIA2.VentanaInv"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PIA2"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Control INventario">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid Background="#14141A">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#1E1E28" Padding="15,10,15,10">
+            <TextBlock Text="Gestión de Productos"
+                       FontSize="24" FontWeight="SemiBold" Foreground="#AA2E00"
+                       VerticalAlignment="Center" HorizontalAlignment="Left"/>
+
+            <Button Content="Volver a Tienda"
+                    Click="Volver_Click"
+                    HorizontalAlignment="Right"
+                    Background="#DC3545" Foreground="White" FontWeight="SemiBold"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Spacing="10" Margin="0,0,20,0">
+                <TextBlock Text="Detalles del Producto" Foreground="White" FontSize="18" FontWeight="Bold"/>
+
+                <TextBlock Text="ID Producto:" Foreground="#D3D3D3"/>
+                <TextBox x:Name="IDTextBox" IsReadOnly="True" Background="#1E1E28" Foreground="#D3D3D3"/>
+
+                <TextBlock Text="Nombre:" Foreground="#D3D3D3"/>
+                <TextBox x:Name="NombreTextBox" Background="#1E1E28" Foreground="White"/>
+
+                <TextBlock Text="Precio:" Foreground="#D3D3D3"/>
+                <TextBox x:Name="PrecioTextBox" Background="#1E1E28" Foreground="White"/>
+
+                <TextBlock Text="Unidades:" Foreground="#D3D3D3"/>
+                <TextBox x:Name="UnidadesTextBox" Background="#1E1E28" Foreground="White"/>
+
+                <TextBlock Text="Descripción:" Foreground="#D3D3D3"/>
+                <TextBox x:Name="DescTextBox" Background="#1E1E28" Foreground="White" Height="60"/>
+
+                <Button Content="Agregar/Actualizar Producto"
+                        x:Name="BotonGuardar"
+                        Click="GuardarProducto_Click"
+                        Background="#007ACC" Foreground="White" FontWeight="SemiBold" Margin="0,15,0,0"/>
+
+                <Button Content="Eliminar Seleccionado"
+                        x:Name="BotonEliminar"
+                        Click="EliminarProducto_Click"
+                        Background="#DC3545" Foreground="White" FontWeight="SemiBold"/>
+
+                <Button Content="Limpiar Campos"
+                        Click="LimpiarCampos_Click"
+                        Background="#FF8800" Foreground="White" FontWeight="SemiBold"/>
+                <Button Content="Exportar inventario"
+                        x:Name="BotonExportarInv"
+                        Click="Exportar_inventario_Click"
+                        Background="BlueViolet" Foreground="White" FontWeight="SemiBold"/>
+
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="10">
+                <TextBlock Text="Inventario Actual" Foreground="White" FontSize="18" FontWeight="Bold"/>
+
+                <ListView x:Name="ListaInventario"
+                          SelectionMode="Single"
+                          Height="450"
+                          Background="#1E1E28" 
+                          Foreground="#D3D3D3"
+                          SelectionChanged="ListaInventario_SelectionChanged"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

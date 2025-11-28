@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "PIA2 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "PIA2 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

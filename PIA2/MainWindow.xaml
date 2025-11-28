@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PIA2.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PIA2"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Bienvenido,Tienda de Mangas">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+    <!-- Luis Francisco Hernandez Arriaga -->
+
+    <Grid Background="#14141A">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#1E1E28" Padding="15,10,15,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="30">
+                <TextBlock Text="MANGAS KAIZO"
+                           FontSize="24" FontWeight="SemiBold" Foreground="White"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" HorizontalAlignment="Left">
+
+                    <Button Content="Inicio" Click="MenuInicio_Click" Foreground="White"
+                            Background="Transparent" BorderThickness="0"/>
+
+                    <Button Content="Top semanal" Click="MenuTop10_Click" Foreground="White"
+                            Background="Transparent" BorderThickness="0"/>
+
+                    <Button Content="Historial de Compras" Click="MenuHistorial_Click" Foreground="White"
+                            Background="Transparent" BorderThickness="0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="¿Eres Empleado?"
+                    Click="AbrirVentanaLogin_Click"  
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Background="#AA2E00" Foreground="White" FontWeight="SemiBold" Margin="0,0,15,0"/>
+
+            <Button Grid.Column="2"
+                    Content="🛒 Ver Carrito"
+                    Click="BotonAbrirCarrito_Click"  
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Background="#1A2F4D" Foreground="White" FontWeight="SemiBold"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Spacing="15">
+                <TextBlock Text="Catálogo Disponible" Foreground="White" FontSize="20" FontWeight="Bold"/>
+
+                <StackPanel x:Name="PanelFiltros"  
+                            Orientation="Horizontal"  
+                            HorizontalAlignment="Left"  
+                            Spacing="10"  
+                            Visibility="Collapsed">
+
+                    <TextBlock Text="Rango ($):" VerticalAlignment="Center" Foreground="White"/>
+
+                    <TextBox x:Name="PrecioMinimoTextBox"
+                             PlaceholderText="Mínimo"
+                             Width="80"
+                             Foreground="White"
+                             InputScope="Number"/>
+
+                    <TextBlock Text="—" VerticalAlignment="Center" Foreground="White"/>
+
+                    <TextBox x:Name="PrecioMaximoTextBox"
+                             PlaceholderText="Máximo"
+                             Width="80"
+                             Foreground="White"
+                             InputScope="Number"/>
+
+                    <Button x:Name="BotonFiltroPrecio"  
+                            Content="Aplicar Filtro"
+                            Click="BotonFiltroPrecio_Click"
+                            Background="#1A4D3F" Foreground="White" FontWeight="SemiBold"/>
+
+                    <Button x:Name="BotonQuitarFiltro"
+                            Content="Quitar Filtro"
+                            Click="BotonQuitarFiltro_Click"
+                            Background="#AA2E00" Foreground="White" FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <ListView x:Name="ListaProductos"
+                          SelectionMode="Single"
+                          Height="400"
+                          Background="#1E1E28"  
+                          Foreground="White"   
+                          BorderBrush="#3A3A4A"
+                          BorderThickness="1"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                    <ListView.Resources>
+                        <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#3A3A4A" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#1A4D3F" />
+                        <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="White" />
+                    </ListView.Resources>
+
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontSize" Value="16"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                </ListView>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15" Margin="0,10,0,0">
+
+                    <Button x:Name="BotonAlternarFiltro"  
+                            Content="Filtrar por Precio"
+                            Click="BotonAlternarFiltro_Click"
+                            Background="#2B2B3A" Foreground="White" FontWeight="SemiBold"/>
+
+                    <Button x:Name="BotonAgregarCarrito"
+                            Content="Añadir al Carrito"
+                            Click="BotonAgregarCarrito_Click"
+                            Background="#007ACC" Foreground="White" FontWeight="SemiBold"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Border Grid.Column="1" Width="1" Background="#3A3A4A" Margin="15,0"/>
+
+            <StackPanel Grid.Column="2" Spacing="15">
+
+                <TextBlock Text="🛒 Carrito Actual" Foreground="White" FontSize="20" FontWeight="Bold" 
+                           x:Name="TituloCarrito" Visibility="Collapsed"/>
+
+                <ListView x:Name="TicketListView" 
+                          Height="150" 
+                          Background="#1E1E28" 
+                          Foreground="White"
+                          BorderBrush="#3A3A4A" 
+                          BorderThickness="1"
+                          Visibility="Collapsed"/>
+
+                <Button x:Name="BotonVerCarrito"
+                        Content="Finalizar Compra"
+                        Click="BotonVerCarrito_Click"
+                        HorizontalAlignment="Center"
+                        Background="#1A4D3F" Foreground="White" FontWeight="SemiBold"
+                        Visibility="Collapsed"/>
+
+                <Button x:Name="BotonCancelarCompra"
+                        Content="Cancelar Compra / Vaciar Carrito"
+                        Click="BotonCancelarCompra_Click"
+                        HorizontalAlignment="Center"
+                        Background="#DC3545" Foreground="White" FontWeight="SemiBold"
+                        Visibility="Collapsed"/>
+
+                <Border Height="1" Background="#3A3A4A" Margin="0,10,0,10" Opacity="0.5"/>
+
+
+                <TextBlock Text="Historial de Compras" Foreground="White" FontSize="20" FontWeight="Bold"
+                           x:Name="TituloHistorial" Visibility="Collapsed"/>
+
+                <ListView x:Name="HistorialListView" 
+                          Height="200" 
+                          Background="#1E1E28" 
+                          Foreground="White"
+                          BorderBrush="#3A3A4A" 
+                          BorderThickness="1"
+                          Visibility="Collapsed"/>
+
+                <Button x:Name="BotonLimpiarVistaHistorial"
+                        Content="Limpiar Vista de Historial"
+                        Click="BotonLimpiarVistaHistorial_Click"
+                        HorizontalAlignment="Center"
+                        Background="#AA2E00" Foreground="White" FontWeight="SemiBold"
+                        Visibility="Collapsed"
+                        Margin="0,0,0,10"/>
+
+                <Button x:Name="BotonExportarHistorial" 
+                        Content="Exportar Historial" 
+                        Click="BotonHistorial_click"
+                        HorizontalAlignment="Center" 
+                        Background="#3D114F" Foreground="White"
+                        Visibility="Collapsed"/>
+
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
